@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071014">
+  <meta name="description" content="Escolha entre solicitar um horário na L7 Barbearia ou ativar um plano mensal.">
+  <title>Agendamento | L7 Barbearia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Barlow+Condensed:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body class="pagina-agendamento">
+<header class="topo">
+  <a href="index.html#inicio" class="marca" aria-label="L7 Barbearia, início">
+    <img src="assets/logo.png" alt="" class="marca-logo">
+    <span class="marca-texto">L7 <small>BARBEARIA</small></span>
+  </a>
+  <nav class="menu" aria-label="Navegação principal">
+    <a href="index.html#precos">Preços</a>
+    <a href="index.html#planos" class="menu-cta">Planos <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+
+<main class="agendamento-main">
+  <section class="agendamento-conteudo">
+    <a class="link-voltar" href="index.html#precos">← Voltar aos serviços e combos</a>
+    <span class="rotulo">L7 BARBEARIA / SUA ESCOLHA</span>
+    <h1 id="servico-titulo">Escolha uma opção</h1>
+    <p class="agendamento-intro">Para este serviço ou combo, escolha como quer seguir. Os horários são de Brasília e aparecem em intervalos de 30 minutos, conforme o expediente da L7.</p>
+    <p class="agendamento-expediente">Expediente: domingo, 08:30–12:30; segunda, 09:00–18:00; terça a quinta, 09:00–19:30; sexta e sábado, 08:30–20:00.</p>
+
+    <div class="opcoes-agendamento">
+      <article class="opcao-agendamento">
+        <span class="opcao-numero">01 / HORÁRIO</span>
+        <h2>Agendar horário</h2>
+        <p>Informe seu nome e telefone, escolha uma data e veja os horários disponíveis para este serviço ou combo.</p>
+        <button class="botao" id="abrir-agenda" type="button">Agendar horário</button>
+        <p class="microcopy">A solicitação abre o WhatsApp com a mensagem preenchida. Toque em enviar e aguarde a confirmação da equipe.</p>
+      </article>
+
+      <article class="opcao-agendamento opcao-assinatura">
+        <span class="opcao-numero">02 / PLANO MENSAL</span>
+        <h2>Pague mais barato todo mês</h2>
+        <p>Ative a cobrança automática no cartão e mantenha seu cuidado em dia.</p>
+        <p class="aviso-permanencia">Permanência mínima de 2 meses.</p>
+        <a class="botao botao--plano-mensal indisponivel" id="link-assinatura" aria-disabled="true" tabindex="-1">Ativar cobrança automática</a>
+        <p class="microcopy">O pagamento será feito em uma página segura do Mercado Pago. A L7 não recebe nem armazena os dados do cartão.</p>
+      </article>
+    </div>
+
+    <form class="form-agendamento" id="form-agendamento" hidden>
+      <div class="form-agendamento-cabecalho">
+        <div><span class="opcao-numero">AGENDAMENTO</span><h2>Escolha seu horário</h2></div>
+        <button class="fechar-agenda" type="button" id="fechar-agenda" aria-label="Fechar agendamento">×</button>
+      </div>
+      <label class="campo-agenda" for="nome-cliente">Nome completo</label>
+      <input id="nome-cliente" name="nome" type="text" autocomplete="name" required minlength="3" placeholder="Seu nome e sobrenome">
+      <label class="campo-agenda" for="telefone-cliente">Telefone com WhatsApp</label>
+      <input id="telefone-cliente" name="telefone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="DDD + número">
+      <label class="campo-agenda" for="data-agenda">Data</label>
+      <select id="data-agenda" name="data" required disabled><option value="">Horários serão configurados</option></select>
+      <label class="campo-agenda" for="horario-agenda">Horário disponível (Brasília)</label>
+      <select id="horario-agenda" name="horario" required disabled><option value="">Escolha uma data primeiro</option></select>
+      <p class="agenda-status" id="agenda-status" role="status" aria-live="polite">Os dias e horários da agenda serão exibidos assim que a L7 os configurar.</p>
+      <button class="botao" id="enviar-agendamento" type="submit" disabled>Continuar pelo WhatsApp</button>
+      <p class="microcopy">O horário só fica confirmado depois que a equipe responder. Cada cliente pode solicitar um agendamento por semana; informe o mesmo telefone usado anteriormente.</p>
+    </form>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="painel rodape-painel">
+    <a href="index.html#inicio" class="marca marca--rodape" aria-label="Voltar ao início"><img src="assets/logo.png" alt="" class="marca-logo"><span class="marca-texto">L7 <small>BARBEARIA</small></span></a>
+    <span class="rodape-lema">NUNCA NEGUE RÉGUA.</span>
+    <span>© <span data-ano></span> L7 Barbearia</span>
+  </div>
+</footer>
+<script src="config.js"></script>
+<script src="agendamento.js"></script>
+</body>
+</html>
